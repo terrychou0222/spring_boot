@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.tryy;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
