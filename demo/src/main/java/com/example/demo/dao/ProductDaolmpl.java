@@ -22,12 +22,13 @@ public class ProductDaolmpl  implements ProductDao{
 
 	@Override
 	public Product getProductById(Integer id) {
-		String sql="select * from Product ";
+		String sql="select * from product";
 		
 		Map<String,Object> map =new HashMap<>();
-		map.put("product_id",id);
+		map.put("productid",id);
 		List<Product>productlist=namedParameterJdbcTemplate.query(sql,map, new ProductRowMapper());
-		System.out.println(productlist+sql);
+		System.out.println("use sql:"+sql);
+		System.out.println(productlist);
 		if(productlist.size()>0) {
 			return productlist.get(0);
 			
