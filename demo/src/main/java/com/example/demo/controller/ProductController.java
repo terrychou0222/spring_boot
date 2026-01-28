@@ -14,9 +14,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.constant.ProductCategory;
+import com.example.demo.dao.UserDao;
+import com.example.demo.dao.UserDaoImpl;
 import com.example.demo.dto.ProdcutQueryParams;
 import com.example.demo.dto.ProductRequest;
 import com.example.demo.model.Product;
+import com.example.demo.model.User;
 import com.example.demo.service.ProductSerivce;
 
 import jakarta.validation.Valid;
@@ -24,6 +27,10 @@ import lombok.val;
 
 @RestController
 public class ProductController {
+	
+	
+	@Autowired
+	private UserDao userdao;
 	
 	@Autowired
 	private ProductSerivce productSerivce;
@@ -78,14 +85,26 @@ public class ProductController {
 		
 		productSerivce.updateProduct(productRequest, productid);
 		return  ResponseEntity.status(HttpStatus.OK).body(productSerivce.getProductById(productid));
-		
-		
-		
-		
-		
-		
-		
 	}
+	
+	
+	@PostMapping("/usercreate")
+	public ResponseEntity<Integer> usercreate(@RequestBody User user)
+	{
+		
+		Integer userid=userdao.usercreate(user);
+		return ResponseEntity.status(HttpStatus.OK).body(user.getUserid());
+	}
+	
+	
+	@GetMapping("/usergetall")
+	public ResponseEntity<List<User>> usergetall(){
+		
+		List<User>userlist=userdao.getalluser();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(userlist);
+	}
+	
 	
 	
 	
